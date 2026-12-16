@@ -41,7 +41,48 @@
 ### Step 14: 
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int checkDate(int d, int m, int y)
+{
+    if(y < 1000 || y > 9999)
+    {
+        printf("Year is not valid.");
+        return 0;
+    }
+
+    if(m < 1 || m > 12)
+    {
+        printf("Month is not valid.");
+        return 0;
+    }
+
+    if(d < 1 || d > 31)
+    {
+        printf("Day is invalid.");
+        return 0;
+    }
+
+    printf("Date is valid.");
+    return 1;
+}
+
+int main()
+{
+    int d, m, y;
+
+    scanf("%d/%d/%d", &d, &m, &y);
+
+    checkDate(d, m, y);
+
+    return 0;
+}
+```
+
 # Output:
+<img width="586" height="226" alt="image" src="https://github.com/user-attachments/assets/562c052b-2086-4e8a-bcee-6c6c6c4caefe" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +130,40 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int findMax(int a, int b);
+int findMin(int a, int b);
+
+int main() {
+    int x, y;
+    
+    printf("Enter two numbers: ");
+    scanf("%d %d", &x, &y);
+    
+    int maxValue = findMax(x, y);
+    int minValue = findMin(x, y);
+    
+    printf("Numbers entered: %d and %d\n", x, y);
+    printf("Maximum: %d\n", maxValue);
+    printf("Minimum: %d\n", minValue);
+    
+    return 0;
+}
+
+int findMax(int a, int b) {
+    return (a > b) ? a : b;
+}
+
+int findMin(int a, int b) {
+    return (a < b) ? a : b;
+}
+```
+
 # Output:
+<img width="448" height="293" alt="image" src="https://github.com/user-attachments/assets/ed7ee079-e70d-4b8e-927f-345a0f25479f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +211,41 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+```
+#include <stdio.h>
+
+float getFahrenheit(float celsius) {
+    float result = (celsius * 9 / 5) + 32;
+    return result;
+}
+
+float getCelsius(float fahrenheit) {
+    float result = (fahrenheit - 32) * 5 / 9;
+    return result;
+}
+
+int main() {
+    float c, f;
+    
+    printf("Celsius to Fahrenheit Conversion:\n");
+    printf("Enter Celsius: ");
+    scanf("%f", &c);
+    f = getFahrenheit(c);
+    printf("Fahrenheit: %.2f\n\n", f);
+    
+    printf("Fahrenheit to Celsius Conversion:\n");
+    printf("Enter Fahrenheit: ");
+    scanf("%f", &f);
+    c = getCelsius(f);
+    printf("Celsius: %.2f\n", c);
+    
+    return 0;
+}
+```
+
 # Output:
+<img width="546" height="437" alt="image" src="https://github.com/user-attachments/assets/902a0805-0b53-4c69-b849-0e4a3ae482d9" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +293,47 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+```
+#include <stdio.h>
+
+void spiralPrint(int arr[3][3]) {
+    int i;
+    
+    printf("Spiral order: ");
+    
+    printf("%d %d %d ", arr[0][0], arr[0][1], arr[0][2]);
+    printf("%d %d ", arr[1][2], arr[2][2]);
+    printf("%d %d ", arr[2][1], arr[2][0]);
+    printf("%d\n", arr[1][0]);
+}
+
+int main() {
+    int matrix[3][3];
+    
+    printf("Enter 9 numbers for 3x3 matrix:\n");
+    for(int i = 0; i < 3; i++) {
+        for(int j = 0; j < 3; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+    
+    printf("\nYour matrix:\n");
+    for(int i = 0; i < 3; i++) {
+        for(int j = 0; j < 3; j++) {
+            printf("%d ", matrix[i][j]);
+        }
+        printf("\n");
+    }
+    
+    spiralPrint(matrix);
+    
+    return 0;
+}
+```
+
 # Output:
+<img width="585" height="760" alt="image" src="https://github.com/user-attachments/assets/3eff479f-975b-48b0-be10-e57e4d94f3ab" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +368,30 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+```
+#include <stdio.h>
+#include <ctype.h>
+int main(){
+    char str[100];
+    int i = 0;
+    fgets(str, sizeof(str), stdin);
+    while(str[i] != '\0'){
+        if(i == 0 && str[i] != ' ')
+            str[i] = toupper(str[i]);
+        if(str[i-1] == ' ')
+            str[i] = toupper(str[i]);
+        if(str[i+1] == ' ' || str[i+1] == '\0' || str[i+1] == '\n')
+            str[i] = toupper(str[i]);
+        i++;
+    }
+    printf("After Converting String is:%s", str);
+    return 0;
+}
+```
+
 # Output:
+<img width="1170" height="347" alt="image" src="https://github.com/user-attachments/assets/cdb1bac6-00b3-46ba-941e-fb76e11b9baf" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
